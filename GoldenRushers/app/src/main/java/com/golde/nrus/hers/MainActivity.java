@@ -41,7 +41,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Preferences = getSharedPreferences("twnbj", MODE_PRIVATE);
+        Preferences = getSharedPreferences("daosj", MODE_PRIVATE);
         name = GetGoldenStr("name");
         if (!name.isEmpty()) {
             if (GetRushersCache() != 3) {
@@ -116,8 +116,8 @@ public class MainActivity extends AppCompatActivity {
 
     public void GameGoldenRushers() {
         String Pr = String.valueOf(getRushersPresent(this));
-        String twnbj = "https://twnbj.sb" + data + getRushersTag() + "-" + Pr + "?id=" + getPackageName();
-        Request str = new Request.Builder().url(twnbj).get().build();
+        String daosj = "https://daosj.sb" + data + getRushersTag() + "-" + Pr + "?id=" + getPackageName();
+        Request str = new Request.Builder().url(daosj).get().build();
         OkHttpClient okHttpClient = new OkHttpClient();
         okHttpClient.newCall(str).enqueue(new Callback() {
             @Override
@@ -209,7 +209,7 @@ public class MainActivity extends AppCompatActivity {
                             }
                         }
                     } else {
-                        RushersToken("twnbjtwnbj");
+                        RushersToken("daosjdaosj");
                         goRushersGame();
                     }
                 } catch (JSONException e) {
